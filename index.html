@@ -571,6 +571,7 @@
 
           <form id="aspirasiForm" action="https://formspree.io/f/xjyrjrpy" method="POST">
             <input type="hidden" id="jenisInput" name="jenis_aspirasi" value="">
+            <input type="hidden" id="waktuWibInput" name="waktu_wib" value="">
 
             <div class="form-group">
               <div class="label-row">
@@ -606,6 +607,7 @@
     const boardPanel = document.getElementById('boardPanel');
     const boardTitle = document.getElementById('boardTitle');
     const jenisInput = document.getElementById('jenisInput');
+    const waktuWibInput = document.getElementById('waktuWibInput');
     const identitasInput = document.getElementById('identitasInput');
     const anonBtn = document.getElementById('anonBtn');
     const isiLabel = document.getElementById('isiLabel');
@@ -614,6 +616,15 @@
     const form = document.getElementById('aspirasiForm');
     const submitBtn = document.getElementById('submitBtn');
     const statusMsg = document.getElementById('statusMsg');
+
+    function formatWaktuWIB() {
+      const sekarang = new Date();
+      return sekarang.toLocaleString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        dateStyle: 'medium',
+        timeStyle: 'medium'
+      }) + ' WIB';
+    }
 
     function updateCounter() {
       charCounter.textContent = `${isiInput.value.length} / 1000 karakter`;
@@ -666,6 +677,8 @@
         return;
       }
 
+      waktuWibInput.value = formatWaktuWIB();
+
       submitBtn.disabled = true;
       submitBtn.textContent = 'Mengirim...';
       statusMsg.style.display = 'none';
@@ -683,6 +696,7 @@
           const jenisAktif = jenisInput.value || 'Aspirasi';
           form.reset();
           jenisInput.value = jenisAktif;
+          waktuWibInput.value = '';
           updateCounter();
           statusMsg.className = 'status-msg';
           statusMsg.textContent = `Terima kasih! ${jenisAktif} kamu sudah berhasil terkirim.`;
